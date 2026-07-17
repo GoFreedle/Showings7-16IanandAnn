@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Showing Tour Guide</title>
+<style>
+  body {
+    font-family: 'Roboto', Arial, sans-serif;
+    font-weight: 300;
+    background: #f4f5f6;
+    margin: 0;
+    padding: 0;
+    color: #575B5C;
+  }
+  header {
+    background: #3057A7;
+    color: #fff;
+    padding: 28px 24px;
+  }
+  header h1 {
+    font-family: 'Gotham', Arial, sans-serif;
+    font-weight: 500;
+    margin: 0 0 4px 0;
+    font-size: 26px;
+  }
+  header p {
+    margin: 0;
+    color: #FFD372;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  .container {
+    max-width: 820px;
+    margin: 24px auto;
+    padding: 0 16px 40px 16px;
+  }
+  .stop {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-left: 6px solid #5EA1C3;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .stop.note {
+    border-left: 6px solid #85714D;
+    background: #FFF9EC;
+  }
+  .stop.missing {
+    border-left: 6px solid #cfcfcf;
+  }
+  .stop-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .stop-num {
+    display: inline-block;
+    background: #5EA1C3;
+    color: #fff;
+    font-family: 'Gotham', Arial, sans-serif;
+    font-weight: 500;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    border-radius: 50%;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  .addr-line {
+    display: flex;
+    align-items: center;
+  }
+  .addr {
+    font-family: 'Gotham', Arial, sans-serif;
+    font-weight: 500;
+    font-size: 17px;
+    color: #3057A7;
+  }
+  .addr a {
+    color: #3057A7;
+    text-decoration: none;
+    border-bottom: 1px dotted #5EA1C3;
+  }
+  .addr a:hover {
+    color: #5EA1C3;
+  }
+  .time {
+    font-family: 'Gotham', Arial, sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: #575B5C;
+    white-space: nowrap;
+    margin-left: 12px;
+    margin-top: 2px;
+  }
+  .type-row {
+    margin-top: 8px;
+    padding-left: 42px;
+  }
+  .type {
+    display: inline-block;
+    background: #eef4f8;
+    color: #3057A7;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12.5px;
+  }
+  .stats-grid {
+    margin-top: 10px;
+    margin-left: 42px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px 14px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+  }
+  .stat {
+    font-size: 12.5px;
+  }
+  .stat .label {
+    display: block;
+    color: #85714D;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .stat .value {
+    font-family: 'Gotham', Arial, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #3057A7;
+  }
+  .feature-note {
+    margin-top: 10px;
+    margin-left: 42px;
+    font-size: 13px;
+    color: #575B5C;
+    background: #f7f9fb;
+    border-radius: 4px;
+    padding: 8px 10px;
+  }
+  .feature-note b {
+    color: #3057A7;
+  }
+  .special-note {
+    padding-left: 42px;
+    font-size: 13.5px;
+    font-style: italic;
+    color: #85714D;
+    margin-top: 6px;
+  }
+  .missing-note {
+    padding-left: 42px;
+    font-size: 13.5px;
+    font-style: italic;
+    color: #999;
+    margin-top: 8px;
+  }
+  .drive {
+    text-align: center;
+    color: #85714D;
+    font-size: 13px;
+    margin: 6px 0 6px 0;
+  }
+  .drive:before, .drive:after {
+    content: "— ";
+  }
+  footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    margin-top: 20px;
+  }
+  @media (max-width: 560px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Today's Showing Tour</h1>
+  <p>13 stops · Freedle And Associates · Helping You Find Your Place.</p>
+</header>
+
+<div class="container">
+
+  <!-- STOP 1 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">1</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/17163-E-102nd-Ave-Commerce-City-CO_rb/" target="_blank">17163 E 102nd Avenue, Commerce City CO</a></span>
+      </div>
+      <span class="time">8:00 – 9:00 AM</span>
+    </div>
+    <div class="type-row"><span class="type">Appointment Required</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$539,000</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">61</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">2,613</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">1,717</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">853</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">4</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">from $549,000</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> Ranch-style (single level above grade) with vaulted ceilings and hardwood floors throughout the main level. Spanish tile roof. HOA includes a fitness center and pool.</div>
+  </div>
+
+  <div class="drive">1.7 mi / est. 5 min</div>
+
+  <!-- STOP 2 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">2</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/15707-E-107th-Way-Commerce-City-CO_rb/" target="_blank">15707 E 107th Way, Commerce City CO</a></span>
+      </div>
+      <span class="time">8:15 – 9:15 AM</span>
+    </div>
+    <div class="type-row"><span class="type">Go and Show</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$550,000</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">105</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">3,050</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">2,426</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">0 (unfinished)</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">4</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">from $575,000</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> Real hardwood floors throughout the main level, gas fireplace in the family room. HOA includes park, playground, and pool. 105 days on market and a $25K price cut — room to negotiate.</div>
+  </div>
+
+  <div class="drive">0 mi / est. 0 min</div>
+
+  <!-- STOP 3 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">3</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/15757-E-107th-Way-Commerce-City-CO_rb/" target="_blank">15757 E 107th Way, Commerce City CO</a></span>
+      </div>
+      <span class="time">8:45 – 9:45 AM</span>
+    </div>
+    <div class="type-row"><span class="type">Appointment Required</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$569,900</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">29</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">3,186</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">1,987</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">900</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">4</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">none</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> Oversized 3-car garage, mountain view, soaring ceilings and a gas log fireplace in the living room. Ask about the "no love letters" seller note in the confidential remarks.</div>
+  </div>
+
+  <div class="drive">2.1 mi / est. 6 min</div>
+
+  <!-- STOP 4 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">4</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/14131-E-102nd-Ave-Commerce-City-CO_rb/" target="_blank">14131 E 102nd Avenue, Commerce City CO</a></span>
+      </div>
+      <span class="time">9:15 – 10:15 AM</span>
+    </div>
+    <div class="type-row"><span class="type">Go and Show</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$489,973</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">7</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">2,272</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">1,786</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">0 (unfinished)</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">4</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">none</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> Fresh interior/exterior paint plus new laminate, carpet, and vinyl flooring throughout. Vacant and available for showings daily — but currently winterized, so don't use the facilities.</div>
+  </div>
+
+  <div class="drive">1.5 mi / est. 5 min</div>
+
+  <!-- STOP 5 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">5</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/10739-Worchester-Way-Commerce-City-CO_rb/" target="_blank">10739 Worchester Way, Commerce City CO</a></span>
+      </div>
+      <span class="time">9:30 – 10:30 AM</span>
+    </div>
+    <div class="type-row"><span class="type">Appointment Required</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$579,900</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">7</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">3,838</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">2,644</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">0 (unfinished)</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">4</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">none</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> Avon floorplan, entrance foyer, granite kitchen island, large unfinished basement (1,194 sqft) — good expansion potential. Brand new to market (7 days).</div>
+  </div>
+
+  <div class="drive">0.6 mi / est. 3 min</div>
+
+  <!-- STOP 6 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">6</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/10564-Ursula-St-Commerce-City-CO_rb/" target="_blank">10564 Ursula Street, Commerce City CO</a></span>
+      </div>
+      <span class="time">9:45 – 10:45 AM</span>
+    </div>
+    <div class="type-row"><span class="type">Appointment Required</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$510,000</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">0 (Coming Soon)</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">2,294</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">1,766</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">0 (unfinished)</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">n/a</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> Coming Soon — expected active 7/18/26. Front porch view overlooking a tree-lined pond across the street. Butcher counters, five-piece primary bath.</div>
+  </div>
+
+  <div class="drive">6.4 mi / est. 13 min</div>
+
+  <!-- STOP 7 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">7</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/11359-Locust-St-Thornton-CO_rb/" target="_blank">11359 Locust Street, Thornton CO</a></span>
+      </div>
+      <span class="time">10:30 – 11:30 AM</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$550,000</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">9</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">2,963</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">1,062</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">1,308</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">none</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> No washer/dryer included in the home. Showings booked through Broker Bay/Supra, not ShowingTime — contact 888-808-0331.</div>
+  </div>
+
+  <div class="drive">3.3 mi / est. 8 min</div>
+
+  <!-- STOP 8 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">8</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/12808-Newport-Way-Thornton-CO_rb/" target="_blank">12808 Newport Way, Thornton CO</a></span>
+      </div>
+      <span class="time">10:45 – 11:15 AM</span>
+    </div>
+    <div class="type-row"><span class="type">Appointment Required</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$575,000</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">99</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">3,112</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">2,337</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">0 (unfinished)</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">from $650,000</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> Open space directly behind the property. Big price movement — down $75K from original list and 99 days on market, likely motivated seller.</div>
+  </div>
+
+  <div class="drive">3.3 mi / est. 8 min</div>
+
+  <!-- STOP 9 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">9</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/13457-Monroe-St-Thornton-CO_rb/" target="_blank">13457 Monroe Street, Thornton CO</a></span>
+      </div>
+      <span class="time">11:00 – 11:45 AM</span>
+    </div>
+    <div class="type-row"><span class="type">Appointment Required</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$575,000</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">7</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">2,515</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">1,721</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">0 (unfinished)</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">none</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> New impact-resistant roof (2025), new windows, exterior doors, paint, and custom blinds. Kitchen-Aid appliances. Community clubhouse/pool/trails. Bluetooth Sentrilock lockbox.</div>
+  </div>
+
+  <div class="drive">4.4 mi / est. 11 min</div>
+
+  <!-- STOP 10 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">10</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/11760-Eudora-Ct-Thornton-CO_rb/" target="_blank">11760 Eudora Court, Thornton CO</a></span>
+      </div>
+      <span class="time">11:30 AM – 12:30 PM</span>
+    </div>
+    <div class="type-row"><span class="type">Appointment Required</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$600,000</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">83</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">3,142</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">2,032</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">1,110 (walk-out)</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">4</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">4</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">from $625,000</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> $5,000 lender credit if buyer uses preferred lender. Walk-out finished basement, spa/hot tub, cul-de-sac lot. Fully accessible: ramp, accessible bathroom, accessible washer/dryer.</div>
+  </div>
+
+  <div class="drive">0.4 mi / est. 2 min</div>
+
+  <!-- STOP 11 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">11</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/11755-Glencoe-St-Denver-CO_rb/" target="_blank">11755 Glencoe Street, Denver CO</a></span>
+      </div>
+      <span class="time">11:45 AM – 12:45 PM</span>
+    </div>
+    <div class="type-row"><span class="type">Go and Show</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$585,000</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">21</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">2,510</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">1,808</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">600</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">6</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">4</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">from $588,000</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> 6 bedrooms — most of any stop today. Property is under video surveillance. Custom seller addendum required with all offers (submitted via bidonhomes.com), and agent must accompany all buyers on showings.</div>
+  </div>
+
+  <div class="drive">3.8 mi / est. 9 min</div>
+
+  <!-- STOP 12 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">12</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/3261-E-102nd-Ct-Thornton-CO_rb/" target="_blank">3261 E 102nd Court, Thornton CO</a></span>
+      </div>
+      <span class="time">12:00 – 1:00 PM</span>
+    </div>
+    <div class="type-row"><span class="type">Go and Show</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$560,000</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">24</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">2,996</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">1,953</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">0 (unfinished)</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">from $575,000</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> Remodeled kitchen with quartz counters and refinished cabinets, radon mitigation system already installed. Vacant, easy to show, quick/immediate possession.</div>
+  </div>
+
+  <div class="drive">5.2 mi / est. 12 min</div>
+
+  <!-- STOP 13 -->
+  <div class="stop">
+    <div class="stop-top">
+      <div class="addr-line">
+        <span class="stop-num">13</span>
+        <span class="addr"><a href="https://www.zillow.com/homes/10513-King-Ct-Westminster-CO_rb/" target="_blank">10513 King Court, Westminster CO</a></span>
+      </div>
+      <span class="time">12:30 – 1:15 PM</span>
+    </div>
+    <div class="type-row"><span class="type">Appointment Required</span></div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">Price</span><span class="value">$545,000</span></div>
+      <div class="stat"><span class="label">Days on Market</span><span class="value">42</span></div>
+      <div class="stat"><span class="label">Total SqFt</span><span class="value">2,288</span></div>
+      <div class="stat"><span class="label">Above Grade SqFt</span><span class="value">1,144</span></div>
+      <div class="stat"><span class="label">Fin. Basement SqFt</span><span class="value">1,000</span></div>
+      <div class="stat"><span class="label">Beds</span><span class="value">5</span></div>
+      <div class="stat"><span class="label">Baths</span><span class="value">3</span></div>
+      <div class="stat"><span class="label">List Price Cut</span><span class="value">none</span></div>
+    </div>
+    <div class="feature-note"><b>Notable:</b> Ranch-style, single level main floor with a 5th bedroom in the finished basement. Structural engineer's report on file — sellers already patched/painted the cracks and regraded around the home.</div>
+  </div>
+
+</div>
+
+<footer>Freedle And Associates &middot; gofreedle.com</footer>
+
+</body>
+</html>
